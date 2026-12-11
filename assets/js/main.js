@@ -808,7 +808,7 @@ async function hydrateHomePage() {
                 <h4>${esc(s.title || '')}</h4>
                 <p>${esc(s.description || '')}</p>
                 ${s.tag ? `<span class="spotlight-tag-pill">${esc(s.tag)}</span>` : ''}
-                ${s.image ? `<div style="margin:1rem 0;"><img src="${esc(s.image)}" alt="${esc(s.title)}" style="max-width:100%; border-radius:var(--r-md); max-height:200px; object-fit:cover;"></div>` : ''}
+                ${s.image ? `<div style="margin:1rem 0;"><img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" decoding="async" style="max-width:100%; border-radius:var(--r-md); max-height:200px; object-fit:cover;"></div>` : ''}
                 ${linkHref !== '#' ? `<a href="${esc(linkHref)}" class="btn btn-glass btn-sm"><i class="bi bi-arrow-right-circle"></i> ${esc(linkText)}</a>` : ''}
               </div>
             `;
