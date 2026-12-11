@@ -1163,7 +1163,7 @@ async function hydrateHomePage() {
 
     // 8e. Gallery (Home Page) - Support both .gallery-grid and #gallery container
     try {
-      const gallery = await api.gallery();
+      const gallery = null; // Achievement Gallery rendered by assets/js/gallery.js from assets/data/gallery.json
       if (Array.isArray(gallery) && gallery.length > 0) {
         const galContainer = document.querySelector('#gallery .container');
         if (galContainer) {
