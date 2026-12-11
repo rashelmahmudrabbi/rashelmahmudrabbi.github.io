@@ -10,3 +10,4 @@
 .achievement-meta span{font-size:.82rem;opacity:.88}
 html[data-design="classic"] .achievement-card{border-radius:12px;box-shadow:0 4px 18px rgba(23,59,103,.18)}
 @media(max-width:560px){.achievement-grid{grid-template-columns:1fr 1fr;gap:.8rem}.achievement-card img{height:150px}.achievement-meta strong{font-size:.85rem}}
+.achievement-card{opacity:1!important;transform:none!important}

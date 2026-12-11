@@ -10,7 +10,7 @@
     grid.innerHTML = list.map(function(ev,i){
       var cover = (ev.photos && ev.photos[0]) || {};
       var meta = [ev.year, ev.venue].filter(Boolean).join(' · ');
-      return '<button type="button" class="achievement-card reveal" data-event="'+i+'" aria-label="Open '+esc(ev.title)+' gallery, '+ev.photos.length+' photos">'
+      return '<button type="button" class="achievement-card" data-event="'+i+'" aria-label="Open '+esc(ev.title)+' gallery, '+ev.photos.length+' photos">'
         + '<img src="'+esc(cover.src)+'" alt="'+esc(cover.caption||ev.title)+'" loading="lazy" decoding="async" />'
         + '<span class="achievement-count"><i class="bi bi-images"></i>'+ev.photos.length+'</span>'
         + '<span class="achievement-meta"><strong>'+esc(ev.title)+'</strong>'+(meta?'<span>'+esc(meta)+'</span>':'')+'</span>'
