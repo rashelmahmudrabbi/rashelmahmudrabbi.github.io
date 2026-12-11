@@ -2485,3 +2485,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}
   .reveal{opacity:1 !important;transform:none !important}
 }
+
+/* Hidden admin link: invisible until hover/focus */
+.footer-admin-hidden{opacity:0;transition:opacity .25s ease;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;color:var(--text-3);text-decoration:none}
+.footer-admin-hidden:hover,.footer-admin-hidden:focus-visible{opacity:1;background:var(--blue-bg,rgba(0,113,227,.1));color:var(--blue,#0071e3);outline:none}
