@@ -526,7 +526,8 @@ async function renderPublicationsPage() {
     if (p.status === 'published' || p.status === 'completed') published++;
     if (p.type === 'conference') conf++;
     if (p.type === 'thesis') thesis++;
-    if (p.venue && p.venue.toLowerCase().includes('springer')) q1++; // or any logic to identify Q1
+    const q1Text = [p.quartile, p.venue, p.title, p.badge, p.doiLink, p.doi_link].filter(Boolean).join(' ').toLowerCase();
+    if (q1Text.includes('q1') || q1Text.includes('neural computing and applications') || q1Text.includes('springer')) q1++;
   });
   if (document.getElementById('statPublishedPapers')) document.getElementById('statPublishedPapers').textContent = published;
   if (document.getElementById('statConferences')) document.getElementById('statConferences').textContent = conf;
