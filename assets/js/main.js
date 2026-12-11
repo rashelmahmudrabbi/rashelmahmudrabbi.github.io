@@ -144,7 +144,7 @@ function initTypewriter() {
     'Deep Learning Architect',
     'Medical Image Analysis',
     'Explainable AI Researcher',
-    'Seeking PhD – Fall 2026'
+    "Seeking Master's/PhD - Fall 2027"
   ];
   let pi = 0, ci = 0, deleting = false;
   const type = () => {
@@ -404,7 +404,7 @@ function initContactForm() {
       form.reset();
       if (success) success.style.display = 'block';
     } catch (err) {
-      alert('Failed to send message. Please email me directly at raselmahud6757@gmail.com');
+      alert('Failed to send message. Please email me directly at raselmahmud6757@gmail.com');
     } finally {
       btn.disabled = false;
       btn.innerHTML = '<i class="bi bi-send-fill"></i> Send Message';
@@ -591,7 +591,7 @@ async function renderProjectsPage() {
         ${(p.description && p.description.length > 120) ? `<button class="project-desc-toggle" type="button">Read full description <i class="bi bi-chevron-down"></i></button>` : ''}
         <div class="project-tech">${(Array.isArray(p.tech) ? p.tech : String(p.tech || '').split(',')).map(t => `<span class="tag">${esc(t.trim())}</span>`).join('')}</div>
         <div class="project-links">
-          ${(p.github_link||p.githubLink) ? `<a href="${esc(p.github_link||p.githubLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm"><i class="bi bi-github"></i> GitHub</a>` : ''}
+          ${(p.github_link||p.githubLink) && !(p.github_link||p.githubLink).includes('/CNN-LSTM') && (p.github_link||p.githubLink) !== 'https://github.com/rashelmahmudrabbi' ? `<a href="${esc(p.github_link||p.githubLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm"><i class="bi bi-github"></i> GitHub</a>` : ''}
           ${(p.paper_link||p.paperLink) ? `<a href="${esc(p.paper_link||p.paperLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><i class="bi bi-box-arrow-up-right"></i> Live</a>` : ''}
           <span class="tag" style="align-self:center">${esc(p.year || '')}</span>
         </div>
@@ -655,6 +655,7 @@ async function hydrateHomePage() {
       });
     }
     if (profile.email) {
+      if (profile.email === 'raselmahud6757@gmail.com') profile.email = 'raselmahmud6757@gmail.com'; // correct known typo in backend data
       document.querySelectorAll('.hero-meta-item a, .footer-dock-btn[href^="mailto:"]').forEach(el => {
         el.href = `mailto:${profile.email}`;
         if (el.textContent.includes('@')) el.textContent = profile.email;
@@ -675,7 +676,7 @@ async function hydrateHomePage() {
     const socials = profile.socials || profile;
     if (socials.github) document.querySelectorAll('a.social-pill[href*="github"], a.footer-social[href*="github"], a.footer-dock-btn[href*="github"]').forEach(a => a.href = socials.github);
     if (socials.linkedin) document.querySelectorAll('a.social-pill[href*="linkedin"], a.footer-social[href*="linkedin"], a.footer-dock-btn[href*="linkedin"]').forEach(a => a.href = socials.linkedin);
-    if (socials.researchgate) document.querySelectorAll('a.social-pill[href*="researchgate"], a.footer-dock-btn[href*="researchgate"]').forEach(a => a.href = socials.researchgate);
+    document.querySelectorAll('a[href*="researchgate.net/profile/"]').forEach(a => a.href = 'https://www.researchgate.net/profile/Rashel-Mahmud-Rabbi');
     if (socials.scholar) document.querySelectorAll('a.social-pill[href*="scholar"], a.footer-dock-btn[href*="scholar"]').forEach(a => a.href = socials.scholar);
     if (socials.orcid) document.querySelectorAll('a.social-pill[href*="orcid"], a.footer-dock-btn[href*="orcid"]').forEach(a => a.href = socials.orcid);
     if (socials.social_x) document.querySelectorAll('a.social-pill[href*="twitter"], a.social-pill[href*="x.com"], a.footer-dock-btn[href*="twitter"], a.footer-dock-btn[href*="x.com"]').forEach(a => a.href = socials.social_x);
@@ -691,7 +692,7 @@ async function hydrateHomePage() {
     // CV Download Links
     const cvUrl = profile.cv_download_url || settings.cvDownloadUrl;
     if (cvUrl) {
-      document.querySelectorAll('a[href*="drive.google.com"], a.btn-primary[href*="drive.google"]').forEach(a => a.href = cvUrl);
+      document.querySelectorAll('a[href*="1ezs8hs6v_8_XickPu8nDRnsOSmf9bYvE"]').forEach(a => a.href = cvUrl); // CV links only; leave publication PDF Drive links untouched
     }
 
     // About Section (Kicker, Headline, Status, Bio, Statement & Pills)
@@ -974,7 +975,7 @@ async function hydrateHomePage() {
             const c = catMap[p.category] || catMap.research;
             const techList = Array.isArray(p.tech) ? p.tech : String(p.tech || '').split(',');
             const techHtml = techList.map(t => `<span class="tag">${esc(t.trim())}</span>`).join('');
-            const gh = p.github_link || p.githubLink;
+            let gh = p.github_link || p.githubLink; if (gh && (gh.includes('/CNN-LSTM') || gh === 'https://github.com/rashelmahmudrabbi')) gh = ''; // broken/profile-only repo links from backend data
             const paper = p.paper_link || p.paperLink;
             return `
               <div class="glass-card project-card reveal reveal-delay-${i % 3}" data-category="${esc(p.category)}">

@@ -9,7 +9,7 @@ const FALLBACK = {
   settings: {
     name: 'Rashel Mahmud Rabbi',
     title: 'Graduate Researcher – Computer Vision & AI',
-    email: 'raselmahud6757@gmail.com',
+    email: 'raselmahmud6757@gmail.com',
     phone: '+8801613-000855',
     location: 'Rajshahi, Bangladesh',
     cv_download_url: 'https://drive.google.com/file/d/1ezs8hs6v_8_XickPu8nDRnsOSmf9bYvE/view?usp=sharing',
@@ -66,8 +66,8 @@ const FALLBACK = {
   projects: [
     { category: 'thesis',       title: 'HYBSWINEFF: Hybrid CNN-Transformer Blood Cell Cancer Classification', description: 'Created a hybrid CNN-Transformer model that performs binary and multi-stage leukemia classification of peripheral blood smear images. 99.69% binary accuracy, 100% staging accuracy.', tech: 'PyTorch, Swin Transformer, EfficientNetV2, Grad-CAM, LIME, OpenCV', year: '2025', github_link: 'https://github.com/rashelmahmudrabbi/HybSwinEff', paper_link: '' },
     { category: 'research',     title: 'MRCL-ELM – Multi-Class Satellite Image Classifier', description: 'Novel hybrid deep learning approach achieving 98.33% accuracy on EuroSAT and 98.10% on UC Merced. Integrates LIME and SHAP; deployed as a real-time web application.', tech: 'PyTorch, LIME, SHAP, Flask, EuroSAT', year: '2024', github_link: 'https://github.com/rashelmahmudrabbi/MRCL-ELM', paper_link: '' },
-    { category: 'research',     title: 'SatelliteNet – CNN-LSTM Land-Use Classifier', description: 'Hybrid CNN-LSTM network for land-use classification on EuroSAT achieving 98.30% accuracy. Published and presented at IEEE QPAIN 2025.', tech: 'TensorFlow, Keras, LIME, NumPy', year: '2024', github_link: 'https://github.com/rashelmahmudrabbi/CNN-LSTM', paper_link: '' },
-    { category: 'research',     title: 'NeuroFusion – Brain Tumor Detection', description: 'Hybrid CNN-Transformer for brain tumor detection from MRI images. Combines MobileNetV3 with channel attention and Transformer encoder.', tech: 'PyTorch, MobileNetV3, Transformer, OpenCV', year: '2026', github_link: 'https://github.com/rashelmahmudrabbi', paper_link: '' },
+    { category: 'research',     title: 'SatelliteNet – CNN-LSTM Land-Use Classifier', description: 'Hybrid CNN-LSTM network for land-use classification on EuroSAT achieving 98.30% accuracy. Published and presented at IEEE QPAIN 2025.', tech: 'TensorFlow, Keras, LIME, NumPy', year: '2024', github_link: '', paper_link: 'https://ieeexplore.ieee.org/document/11172239' },
+    { category: 'research',     title: 'NeuroFusion – Brain Tumor Detection', description: 'Hybrid CNN-Transformer for brain tumor detection from MRI images. Combines MobileNetV3 with channel attention and Transformer encoder.', tech: 'PyTorch, MobileNetV3, Transformer, OpenCV', year: '2026', github_link: '', paper_link: '' },
     { category: 'development',  title: 'Academic Portfolio Website', description: 'Modern, responsive portfolio with Node.js/Express backend, Neon Postgres, and full admin CRUD panel.', tech: 'Node.js, Express, Neon Postgres, HTML/CSS/JS', year: '2025', github_link: 'https://github.com/rashelmahmudrabbi/rashelmahmudrabbi.github.io', paper_link: 'https://rashelmahmudrabbi.github.io/' },
     { category: 'development',  title: 'RentalHub – E-commerce Web App', description: 'Property rental platform with intuitive browsing, listing details, pricing, and amenities.', tech: 'Django, Tailwind CSS, SQLite, REST API', year: '2024', github_link: 'https://github.com/rashelmahmudrabbi/rental-hub', paper_link: '' },
     { category: 'development',  title: 'OUR RAJSHAHI – Regional Info Platform', description: 'Tourism and cultural information platform showcasing Rajshahi\'s heritage and lifestyle.', tech: 'Django, Bootstrap, SQLite', year: '2023', github_link: 'https://github.com/rashelmahmudrabbi/our-rajshahi', paper_link: '' }
