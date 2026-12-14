@@ -136,27 +136,32 @@ function initCounters() {
 }
 
 // ── Typewriter ───────────────────────────────────────────────────
-function initTypewriter() {
+const DEFAULT_TYPEWRITER_PHRASES = [
+  'Graduate Researcher – Computer Vision & AI',
+  'Deep Learning Architect',
+  'Medical Image Analysis',
+  'Explainable AI Researcher',
+  "Seeking Master's/PhD - Fall 2027"
+];
+let typewriterTimer = null;
+function initTypewriter(customPhrases) {
   const el = document.getElementById('typewriterText');
   if (!el) return;
-  const phrases = [
-    'Graduate Researcher – Computer Vision & AI',
-    'Deep Learning Architect',
-    'Medical Image Analysis',
-    'Explainable AI Researcher',
-    "Seeking Master's/PhD - Fall 2027"
-  ];
+  const phrases = (Array.isArray(customPhrases) ? customPhrases : [])
+    .map(p => String(p || '').trim()).filter(Boolean);
+  const list = phrases.length ? phrases : DEFAULT_TYPEWRITER_PHRASES;
+  if (typewriterTimer) clearTimeout(typewriterTimer);
   let pi = 0, ci = 0, deleting = false;
   const type = () => {
-    const phrase = phrases[pi];
+    const phrase = list[pi];
     if (!deleting) {
       el.textContent = phrase.slice(0, ++ci);
-      if (ci === phrase.length) { deleting = true; setTimeout(type, 2200); return; }
+      if (ci === phrase.length) { deleting = true; typewriterTimer = setTimeout(type, 2200); return; }
     } else {
       el.textContent = phrase.slice(0, --ci);
-      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+      if (ci === 0) { deleting = false; pi = (pi + 1) % list.length; }
     }
-    setTimeout(type, deleting ? 45 : 80);
+    typewriterTimer = setTimeout(type, deleting ? 45 : 80);
   };
   type();
 }
@@ -646,7 +651,9 @@ async function hydrateHomePage() {
       document.querySelectorAll('.hero-name').forEach(el => el.textContent = profile.name);
       document.title = `${profile.name} — Portfolio`;
     }
-    if (profile.title) {
+    if (Array.isArray(profile.typewriterPhrases) && profile.typewriterPhrases.length) {
+      initTypewriter(profile.typewriterPhrases);
+    } else if (profile.title) {
       const tw = document.getElementById('typewriterText');
       if (tw) tw.textContent = profile.title;
     }
