@@ -1279,7 +1279,6 @@ async function hydrateHomePage() {
           const role = r.role || r.designation || '';
           const org = r.org || r.organization || '';
           const note = r.note || '';
-          const email = r.email || '';
 
           return `
             <div class="glass-card ref-card reveal reveal-delay-${i % 3}">
@@ -1288,7 +1287,7 @@ async function hydrateHomePage() {
               ${role ? `<p class="ref-role">${esc(role)}</p>` : ''}
               ${org ? `<p class="ref-org">${esc(org)}</p>` : ''}
               ${note ? `<span class="badge ${badgeCls} ref-note">${esc(note)}</span><br/><br/>` : '<br/>'}
-              ${email ? `<a class="ref-email" href="mailto:${esc(email)}" style="word-break: break-all;"><i class="bi bi-envelope me-1"></i>${esc(email)}</a>` : ''}
+              <span class="ref-email"><i class="bi bi-envelope me-1"></i>Contact available on request</span>
             </div>
           `;
         }).join('');
