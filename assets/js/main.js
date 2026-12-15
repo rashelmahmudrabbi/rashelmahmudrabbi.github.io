@@ -557,7 +557,7 @@ async function renderPublicationsPage() {
         ${p.year ? `<span class="badge badge-glass">${esc(p.year)}</span>` : ''}
       </div>
       <h4 class="pub-title">${esc(p.title)}</h4>
-      <p class="pub-authors">${esc(p.authors || '')}</p>
+      <p class="pub-authors">${highlightSelfAuthor(p.authors || '')}</p>
       <p class="pub-venue">${esc(p.venue || '')}</p>
       ${p.abstract ? `
         <div style="margin-bottom:0.75rem">
@@ -949,7 +949,7 @@ async function hydrateHomePage() {
                   ${p.year ? `<span class="badge badge-glass">${esc(p.year)}</span>` : ''}
                 </div>
                 <h4 class="pub-title">${esc(p.title)}</h4>
-                <p class="pub-authors">${esc(p.authors || '')}</p>
+                <p class="pub-authors">${highlightSelfAuthor(p.authors || '')}</p>
                 <p class="pub-venue">${esc(p.venue || '')}</p>
                 <div class="pub-links">
                   ${doi ? `<a href="${esc(doi)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><i class="bi bi-box-arrow-up-right"></i> DOI / IEEE</a>` : ''}
@@ -1280,6 +1280,14 @@ function renderRichText(content) {
   return String(content)
     .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
     .replace(/on\w+\s*=\s*(["'][^"']*["']|[^\s>]+)/gi, '');
+}
+
+// Highlight Rashel's own name in publication author lists.
+function highlightSelfAuthor(authors) {
+  return esc(authors).replace(
+    /\b(Rabbi, Rashel Mahmud|Rashel Mahmud Rabbi|Rashel Mahmud|Rashel M\. Rabbi)\b/g,
+    '<strong class="author-self">$1</strong>'
+  );
 }
 
 function esc(str) {
