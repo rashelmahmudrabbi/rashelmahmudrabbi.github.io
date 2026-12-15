@@ -1108,7 +1108,7 @@ async function hydrateHomePage() {
     if (teaching) {
       if (teaching.philosophy) {
         const philosophyEl = document.querySelector('#teaching .section-desc');
-        if (philosophyEl) philosophyEl.textContent = teaching.philosophy;
+        if (philosophyEl) philosophyEl.innerHTML = sanitizeHTML(teaching.philosophy);
       }
       if (Array.isArray(teaching.roles) && teaching.roles.length > 0) {
         const rolesContainer = document.querySelector('#teaching .teaching-roles');
@@ -1296,7 +1296,8 @@ function sanitizeHTML(html) {
   doc.body.querySelectorAll('*').forEach(el => {
     if (!allowed.has(el.tagName)) { el.replaceWith(...el.childNodes); return; }
     [...el.attributes].forEach(attr => {
-      const keep = el.tagName === 'A' && attr.name === 'href' && /^https?:\/\//i.test(attr.value);
+      const keep = (el.tagName === 'A' && attr.name === 'href' && /^https?:\/\//i.test(attr.value))
+        || (attr.name === 'style' && /^text-align:\s*(left|right|center|justify);?$/i.test(attr.value.trim()));
       if (!keep) el.removeAttribute(attr.name);
     });
     if (el.tagName === 'A') { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
