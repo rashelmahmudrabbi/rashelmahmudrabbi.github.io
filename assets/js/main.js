@@ -585,7 +585,7 @@ async function renderPublicationsPage() {
       ` : ''}
       <div class="pub-links">
         ${pdf ? `<a href="${esc(pdf)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm"><i class="bi bi-file-earmark-pdf"></i> PDF</a>` : ''}
-        ${doi ? `<a href="${esc(doi)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><i class="bi bi-box-arrow-up-right"></i> DOI / IEEE</a>` : ''}
+        ${doi ? `<a href="${esc(doi)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><i class="bi bi-box-arrow-up-right"></i> ${doi.includes('springer') ? 'DOI / Springer' : doi.includes('ieee') ? 'DOI / IEEE' : 'DOI'}</a>` : ''}
       </div>
     </div>`;
   }).join('');
@@ -649,7 +649,8 @@ async function renderBlogPage() {
         </div>
         <h4 class="blog-title">${esc(p.title)}</h4>
         <div class="blog-excerpt">${renderRichText(p.excerpt)}</div>
-        <span class="blog-read-more">Read more <i class="bi bi-arrow-right"></i></span>
+        ${p.content ? `<div class="blog-full" hidden>${renderRichText(p.content)}</div>
+        <button class="blog-read-more" type="button" onclick="const f=this.previousElementSibling;const open=f.hidden;f.hidden=!open;this.innerHTML=open?'Show less <i class=&quot;bi bi-arrow-up&quot;></i>':'Read more <i class=&quot;bi bi-arrow-right&quot;></i>';">Read more <i class="bi bi-arrow-right"></i></button>` : ''}
       </div>
     </div>`;
   }).join('');
@@ -905,7 +906,7 @@ async function hydrateHomePage() {
     if (Array.isArray(education) && education.length > 0) {
       const eduGrid = document.getElementById('educationGrid');
       if (eduGrid) {
-        eduGrid.innerHTML = education.map((e, i) => `
+        eduGrid.innerHTML = education.filter(e => !/^(PSC|JSC)\b/i.test(e.degree || '')).map((e, i) => `
           <div class="glass-card edu-card reveal reveal-delay-${i % 3}">
             <div class="edu-year">${esc(e.year)}</div>
             <div class="edu-info">
@@ -960,7 +961,7 @@ async function hydrateHomePage() {
           // Display latest 1 publication on home page preview
           const featuredPubs = pubs.filter(p => p.featured === true || p.featured === 'true' || p.featured === 1);
           const otherPubs = pubs.filter(p => !p.featured || p.featured === 'false' || p.featured === 0);
-          const displayPubs = [...featuredPubs, ...otherPubs].slice(0, 1);
+          const displayPubs = [...featuredPubs, ...otherPubs].slice(0, 3);
           pubList.innerHTML = displayPubs.map((p, i) => {
             const t = typeLabels[p.type] || typeLabels.conference;
             const s = statusLabels[p.status] || statusLabels.published;
@@ -980,7 +981,7 @@ async function hydrateHomePage() {
                 <p class="pub-authors">${highlightSelfAuthor(p.authors || '')}</p>
                 <p class="pub-venue">${esc(p.venue || '')}</p>
                 <div class="pub-links">
-                  ${doi ? `<a href="${esc(doi)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><i class="bi bi-box-arrow-up-right"></i> DOI / IEEE</a>` : ''}
+                  ${doi ? `<a href="${esc(doi)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><i class="bi bi-box-arrow-up-right"></i> ${doi.includes('springer') ? 'DOI / Springer' : doi.includes('ieee') ? 'DOI / IEEE' : 'DOI'}</a>` : ''}
                   ${pdf ? `<a href="${esc(pdf)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm"><i class="bi bi-file-earmark-pdf"></i> PDF</a>` : ''}
                 </div>
               </div>

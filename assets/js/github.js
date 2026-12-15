@@ -78,8 +78,14 @@
   function render() {
     var repos = state.repos;
     document.getElementById('ghStatRepos').textContent = repos.length;
-    document.getElementById('ghStatStars').textContent = repos.reduce(function (a, r) { return a + (r.stargazers_count || 0); }, 0);
-    document.getElementById('ghStatForks').textContent = repos.filter(function (r) { return r.fork; }).length;
+    var stars = repos.reduce(function (a, r) { return a + (r.stargazers_count || 0); }, 0);
+    var forks = repos.filter(function (r) { return r.fork; }).length;
+    // Hide zero stats instead of advertising them
+    [['ghStatStars', stars], ['ghStatForks', forks]].forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      el.textContent = pair[1];
+      el.closest('.gh-stat').style.display = pair[1] > 0 ? '' : 'none';
+    });
     var featured = FEATURED.map(function (f) { return repos.filter(function (r) { return r.name === f.name; })[0]; }).filter(Boolean);
     document.getElementById('ghFeatured').innerHTML = featured.length
       ? featured.map(function (r) { return card(r, true); }).join('')
@@ -124,7 +130,7 @@
       else document.getElementById('ghNote').textContent = 'Could not refresh from GitHub — showing cached data.';
     });
     fetch('https://api.github.com/users/' + USER).then(function (r) { return r.json(); }).then(function (u) {
-      if (typeof u.followers === 'number') document.getElementById('ghStatFollowers').textContent = u.followers;
+      if (typeof u.followers === 'number') { var fe = document.getElementById('ghStatFollowers'); fe.textContent = u.followers; fe.closest('.gh-stat').style.display = u.followers > 0 ? '' : 'none'; }
     }).catch(function () {});
   }
   document.querySelectorAll('[data-gh-cat]').forEach(function (b) {

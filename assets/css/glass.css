@@ -2540,3 +2540,6 @@ html[data-theme="dark"] .spotlight-media .spotlight-badge { background: rgba(15,
 .spotlight-slide.active { display: flex; flex-direction: column; flex: 1; }
 .spotlight-body { flex: 1; display: flex; flex-direction: column; }
 .spotlight-body .spotlight-meta { margin-top: auto; padding-top: 0.75rem; }
+section[id] { scroll-margin-top: 96px; }
+.blog-full { margin-top: 0.75rem; color: var(--text-2); line-height: 1.7; }
+button.blog-read-more { background: none; border: none; cursor: pointer; font: inherit; padding: 0; }
