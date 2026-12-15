@@ -201,6 +201,12 @@ function goToSpotlight(idx) {
   if (slides[spotIdx]) slides[spotIdx].classList.add('active');
   if (dots[spotIdx]) dots[spotIdx].classList.add('active');
   if (counter) counter.textContent = `${spotIdx + 1} / ${slides.length}`;
+  const bar = document.getElementById('spotlightProgressBar');
+  if (bar) {
+    bar.classList.remove('running');
+    void bar.offsetWidth;
+    if (spotlightTimer) bar.classList.add('running');
+  }
 }
 
 function nextSpotlight() {
@@ -229,6 +235,18 @@ function initSpotlight() {
     card.addEventListener('mouseleave', () => {
       resetSpotlightTimer();
     });
+    card.addEventListener('focusin', () => {
+      if (spotlightTimer) clearInterval(spotlightTimer);
+    });
+    card.addEventListener('focusout', () => resetSpotlightTimer());
+    let touchX = null;
+    card.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+    card.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 40) { dx < 0 ? nextSpotlight() : prevSpotlight(); }
+      touchX = null;
+    }, { passive: true });
   }
   resetSpotlightTimer();
 }
@@ -809,16 +827,26 @@ async function hydrateHomePage() {
           carousel.innerHTML = spotlights.map((s, idx) => {
             const badgeClass = s.badgeType || 'badge-pub';
             const iconBadge = badgeClass === 'badge-proj' ? 'bi-cpu' : (badgeClass === 'badge-xai' ? 'bi-eye' : 'bi-journal-check');
-            const linkHref = s.linkUrl || '#';
+            let linkHref = s.linkUrl || '#';
+            linkHref = linkHref.replace(/^(publications|projects|blog|teaching|contact|github)\/index\.html$/, '$1.html');
             const linkText = s.linkLabel || 'Learn More';
+            const media = s.image
+              ? `<img src="${esc(s.image)}" alt="${esc(s.title || '')}" width="800" height="400" loading="${idx === 0 ? 'eager' : 'lazy'}" decoding="async" onerror="this.outerHTML='<div class=spotlight-media-placeholder><i class=bi.${iconBadge}></i></div>'">`
+              : `<div class="spotlight-media-placeholder"><i class="bi ${iconBadge}"></i></div>`;
             return `
               <div class="spotlight-slide ${idx === 0 ? 'active' : ''}">
-                <span class="spotlight-badge ${esc(badgeClass)}"><i class="bi ${iconBadge}"></i> ${esc(s.badge || 'Highlight')}</span>
-                <h4>${esc(s.title || '')}</h4>
-                <p>${esc(s.description || '')}</p>
-                ${s.tag ? `<span class="spotlight-tag-pill">${esc(s.tag)}</span>` : ''}
-                ${s.image ? `<div style="margin:1rem 0;"><img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" decoding="async" style="max-width:100%; border-radius:var(--r-md); max-height:200px; object-fit:cover;"></div>` : ''}
-                ${linkHref !== '#' ? `<a href="${esc(linkHref)}" class="btn btn-glass btn-sm"><i class="bi bi-arrow-right-circle"></i> ${esc(linkText)}</a>` : ''}
+                <div class="spotlight-media">
+                  ${media}
+                  <span class="spotlight-badge ${esc(badgeClass)}"><i class="bi ${iconBadge}"></i> ${esc(s.badge || 'Highlight')}</span>
+                </div>
+                <div class="spotlight-body">
+                  <h4>${esc(s.title || '')}</h4>
+                  <div class="spotlight-desc">${sanitizeHTML(s.description || '')}</div>
+                  <div class="spotlight-meta">
+                    ${s.tag ? `<span class="spotlight-tag-pill">${esc(s.tag)}</span>` : '<span></span>'}
+                    ${linkHref !== '#' ? `<a href="${esc(linkHref)}" class="btn btn-glass btn-sm"><i class="bi bi-arrow-right-circle"></i> ${esc(linkText)}</a>` : ''}
+                  </div>
+                </div>
               </div>
             `;
           }).join('');

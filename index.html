@@ -31,7 +31,7 @@
     <link rel="dns-prefetch" href="https://acportfolio-backend.vercel.app" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&amp;display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/glass.min.css" />
+  <link rel="stylesheet" href="assets/css/glass.min.css?v=1.8.8" />
   <link rel="stylesheet" href="assets/css/classic.min.css" />
   <link rel="stylesheet" href="assets/css/gallery.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -241,24 +241,40 @@
             </div>
             <div class="spotlight-content-area" id="spotlightCarousel">
               <div class="spotlight-slide active">
-                <span class="spotlight-badge badge-pub"><i class="bi bi-journal-check"></i> Top Publication</span>
-                <h4>HYBSWINEFF: Hybrid CNN-Transformer Fusion</h4>
-                <p>Binary &amp; multi-stage blood cell cancer classification — 99.69% binary accuracy &amp; 100% staging, with LIME clinical interpretability.</p>
-                <a href="publications.html" class="btn btn-glass btn-sm"><i class="bi bi-arrow-right-circle"></i> View Paper</a>
+                <div class="spotlight-media">
+                  <div class="spotlight-media-placeholder"><i class="bi bi-journal-check"></i></div>
+                  <span class="spotlight-badge badge-pub"><i class="bi bi-journal-check"></i> Top Publication</span>
+                </div>
+                <div class="spotlight-body">
+                  <h4>HYBSWINEFF: Hybrid CNN-Transformer Fusion</h4>
+                  <p>Binary &amp; multi-stage blood cell cancer classification — 99.69% binary accuracy &amp; 100% staging, with LIME clinical interpretability.</p>
+                  <div class="spotlight-meta"><span></span><a href="publications.html" class="btn btn-glass btn-sm"><i class="bi bi-arrow-right-circle"></i> View Paper</a></div>
+                </div>
               </div>
               <div class="spotlight-slide">
-                <span class="spotlight-badge badge-proj"><i class="bi bi-cpu"></i> Flagship AI Project</span>
-                <h4>MRCL-ELM Satellite Image Classifier</h4>
-                <p>Novel hybrid deep learning system achieving 98.33% accuracy on EuroSAT with real-time LIME &amp; SHAP explainability. Published in Q1 journal.</p>
-                <a href="projects.html" class="btn btn-glass btn-sm"><i class="bi bi-arrow-right-circle"></i> Explore Code</a>
+                <div class="spotlight-media">
+                  <div class="spotlight-media-placeholder"><i class="bi bi-cpu"></i></div>
+                  <span class="spotlight-badge badge-proj"><i class="bi bi-cpu"></i> Flagship AI Project</span>
+                </div>
+                <div class="spotlight-body">
+                  <h4>MRCL-ELM Satellite Image Classifier</h4>
+                  <p>Novel hybrid deep learning system achieving 98.33% accuracy on EuroSAT with real-time LIME &amp; SHAP explainability. Published in Q1 journal.</p>
+                  <div class="spotlight-meta"><span></span><a href="projects.html" class="btn btn-glass btn-sm"><i class="bi bi-arrow-right-circle"></i> Explore Code</a></div>
+                </div>
               </div>
               <div class="spotlight-slide">
-                <span class="spotlight-badge badge-xai"><i class="bi bi-eye"></i> Research Vision</span>
-                <h4>Explainable &amp; Trustworthy AI (XAI)</h4>
-                <p>Building transparent diagnostic deep learning pipelines that clinical pathologists and healthcare specialists can inspect and trust.</p>
-                <a href="#research" class="btn btn-glass btn-sm"><i class="bi bi-arrow-right-circle"></i> Research Areas</a>
+                <div class="spotlight-media">
+                  <div class="spotlight-media-placeholder"><i class="bi bi-eye"></i></div>
+                  <span class="spotlight-badge badge-xai"><i class="bi bi-eye"></i> Research Vision</span>
+                </div>
+                <div class="spotlight-body">
+                  <h4>Explainable &amp; Trustworthy AI (XAI)</h4>
+                  <p>Building transparent diagnostic deep learning pipelines that clinical pathologists and healthcare specialists can inspect and trust.</p>
+                  <div class="spotlight-meta"><span></span><a href="#research" class="btn btn-glass btn-sm"><i class="bi bi-arrow-right-circle"></i> Research Areas</a></div>
+                </div>
               </div>
             </div>
+            <div class="spotlight-progress"><div class="spotlight-progress-bar" id="spotlightProgressBar"></div></div>
             <div class="spotlight-footer">
               <div class="spotlight-dots" id="spotlightDots">
                 <div class="spotlight-dot active" onclick="goToSpotlight(0)"></div>
@@ -847,7 +863,7 @@
 
   <script src="assets/js/config.min.js" defer></script>
   <script src="assets/js/api.min.js" defer></script>
-  <script src="assets/js/main.min.js?v=1.8.7" defer></script>
+  <script src="assets/js/main.min.js?v=1.8.8" defer></script>
   <script src="assets/js/theme-toggle.min.js" defer></script>
   <script src="assets/js/gallery.min.js" defer></script>
 </body>
