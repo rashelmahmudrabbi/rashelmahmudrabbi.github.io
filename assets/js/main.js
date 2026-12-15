@@ -1290,6 +1290,20 @@ function highlightSelfAuthor(authors) {
   );
 }
 
+function sanitizeHTML(html) {
+  const allowed = new Set(['P','BR','STRONG','B','EM','I','UL','OL','LI','A','SPAN']);
+  const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+  doc.body.querySelectorAll('*').forEach(el => {
+    if (!allowed.has(el.tagName)) { el.replaceWith(...el.childNodes); return; }
+    [...el.attributes].forEach(attr => {
+      const keep = el.tagName === 'A' && attr.name === 'href' && /^https?:\/\//i.test(attr.value);
+      if (!keep) el.removeAttribute(attr.name);
+    });
+    if (el.tagName === 'A') { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+  });
+  return doc.body.innerHTML;
+}
+
 function esc(str) {
   if (!str) return '';
   return String(str)
